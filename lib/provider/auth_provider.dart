@@ -126,7 +126,7 @@ class AuthProvider extends ChangeNotifier{
 
 
 
-  // Step 1: Email দিয়ে OTP পাঠাও
+  // Email sent OTP
   Future<bool> recoverVerifyEmail(String email) async {
     _setLoading(true);
     final ApiResponse response = await ApiCaller.getRequest(
@@ -143,7 +143,7 @@ class AuthProvider extends ChangeNotifier{
     }
   }
 
-// Step 2: OTP verify করো
+// OTP verify
   Future<bool> recoverVerifyOtp(String email, String otp) async {
     _setLoading(true);
     final ApiResponse response = await ApiCaller.getRequest(
@@ -160,7 +160,7 @@ class AuthProvider extends ChangeNotifier{
     }
   }
 
-// Step 3: নতুন password set করো
+//password set
   Future<bool> recoverResetPassword(String email, String otp, String password) async {
     _setLoading(true);
     final ApiResponse response = await ApiCaller.postRequest(
